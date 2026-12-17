@@ -1,0 +1,346 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Страница растения. На десктопе правая половина экрана залита шалфеевым цветом,
+// в том числе под шапкой (как на макете). На мобилке: фото сверху, панель с описанием ниже.
+.plant-hero {
+  background: $color-white;
+
+  @media (min-width: $desktop-width) {
+    background: linear-gradient(90deg, $color-white 49.5%, $color-sage 49.5%);
+  }
+}
+
+.plant {
+  display: grid;
+  // minmax(0, 1fr): колонка не растягивается шириной слайдов, иначе описание уезжает за экран
+  grid-template-columns: minmax(0, 1fr);
+
+  &__gallery,
+  &__info {
+    min-width: 0;
+  }
+
+  &__gallery {
+    padding: 4px 16px 18px;
+  }
+
+  &__slider {
+    overflow: hidden;
+    border-radius: 18px;
+    background-color: #efefed;
+  }
+
+  &__slide {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    aspect-ratio: 1 / 1.1;
+  }
+
+  // место под фото: пока файла <id>-N.webp нет, видна эта заглушка (см. README)
+  &__placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: $font-title;
+    font-size: 13px;
+    color: $color-sage;
+    background-color: $color-sage-light;
+
+    .icon {
+      font-size: 56px;
+    }
+  }
+
+  &__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__dots.swiper-pagination {
+    margin-top: 14px;
+
+    .swiper-pagination-bullet {
+      width: 16px;
+      height: 16px;
+      background-color: $color-white;
+      border: 2px solid $color-green;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: $color-green;
+    }
+  }
+
+  &__info {
+    padding: 22px 18px 30px;
+    background-color: $color-sage;
+  }
+
+  &__name {
+    font-family: $font-title;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1;
+    color: $color-green;
+  }
+
+  &__latin {
+    margin-top: 6px;
+    font-family: $font-title;
+    font-size: 19px;
+  }
+
+  &__difficulty {
+    margin-top: 6px;
+    font-size: 19px;
+
+    strong {
+      font-weight: 500;
+      color: $color-green;
+    }
+  }
+
+  &__intro {
+    margin-top: 6px;
+    font-size: 19px;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 22px 0;
+    text-align: center;
+  }
+
+  &__fact-icon {
+    margin-bottom: 6px;
+    font-size: 26px;
+  }
+
+  &__fact-text {
+    font-size: 15px;
+    line-height: 1.15;
+  }
+
+  &__price {
+    margin: 14px 0 12px;
+    font-family: $font-title;
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  &__buy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__buy-btn {
+    flex: 1;
+    max-width: 260px;
+    min-height: 58px;
+    border-radius: 20px;
+    font-size: 18px;
+  }
+
+  &__icon-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 36px;
+  }
+
+  @media (min-width: $desktop-width) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: r(70);
+
+    &__gallery {
+      padding: r(20) r(154) r(40) r(163);
+    }
+
+    &__slider {
+      border-radius: r(24);
+    }
+
+    &__slide {
+      aspect-ratio: 0.69;
+    }
+
+    &__placeholder {
+      font-size: r(30);
+
+      .icon {
+        font-size: r(130);
+      }
+    }
+
+    &__dots.swiper-pagination {
+      gap: r(18);
+      margin-top: r(24);
+
+      .swiper-pagination-bullet {
+        width: r(30);
+        height: r(30);
+        border-width: r(3);
+      }
+    }
+
+    &__info {
+      padding: r(10) r(110) 0 r(40);
+      background-color: transparent;
+    }
+
+    &__name {
+      font-size: r(112);
+    }
+
+    &__latin {
+      margin-top: r(14);
+      font-size: r(46);
+    }
+
+    &__difficulty {
+      margin-top: r(12);
+      font-size: r(36);
+    }
+
+    &__intro {
+      margin-top: r(10);
+      font-size: r(36);
+      line-height: 1.22;
+    }
+
+    &__facts {
+      gap: r(24);
+      margin: r(60) 0 r(50);
+    }
+
+    &__fact-icon {
+      margin-bottom: r(16);
+      font-size: r(60);
+    }
+
+    &__fact-text {
+      font-size: r(32);
+    }
+
+    &__price {
+      margin: r(34) 0 r(26);
+      font-size: r(110);
+    }
+
+    &__buy {
+      gap: r(36);
+    }
+
+    &__buy-btn {
+      flex: 0 0 r(520);
+      max-width: none;
+      min-height: r(148);
+      border-radius: r(56);
+      font-size: r(52);
+    }
+
+    &__icon-btn {
+      width: r(110);
+      height: r(110);
+      font-size: r(96);
+    }
+  }
+}
+
+// Раскрывающийся блок
+.accordion {
+  text-align: center;
+
+  &__trigger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 6px 0 2px;
+    font-family: $font-title;
+    font-size: 17px;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__arrow {
+    display: inline-block;
+    font-size: 18px;
+    line-height: 1;
+    transition: transform $transition-base;
+  }
+
+  &--open &__arrow {
+    transform: rotate(180deg);
+  }
+
+  &__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+
+  &--open &__body {
+    grid-template-rows: 1fr;
+  }
+
+  &__content {
+    min-height: 0;
+    overflow: hidden;
+    text-align: left;
+    font-size: 17px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0 12px;
+    list-style: decimal inside;
+  }
+
+  &__q {
+    margin-top: 8px;
+    font-family: $font-title;
+    font-size: 15px;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__trigger {
+      padding: r(10) 0 r(2);
+      font-size: r(48);
+    }
+
+    &__arrow {
+      font-size: r(40);
+    }
+
+    &__content {
+      font-size: r(30);
+    }
+
+    &__list {
+      gap: r(10);
+      padding: r(14) 0 r(20);
+    }
+
+    &__q {
+      margin-top: r(14);
+      font-size: r(30);
+    }
+  }
+}

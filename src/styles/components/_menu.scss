@@ -1,0 +1,107 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Мобильное меню: окно выезжает с анимацией, страница за ним размыта.
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  visibility: hidden;
+  transition: visibility 0s linear 0.35s;
+
+  &--open {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  &--open &__backdrop {
+    opacity: 1;
+  }
+
+  &__panel {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: min(320px, calc(100% - 24px));
+    padding: 20px 24px 28px;
+    border-radius: 32px;
+    background-color: $color-white;
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+    transform-origin: top left;
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  &--open &__panel {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid $color-sage;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-size: 22px;
+  }
+
+  &__close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-family: $font-title;
+    font-size: 20px;
+    color: $color-green;
+    transition:
+      background-color $transition-base,
+      color $transition-base,
+      transform $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 12px 0;
+    font-family: $font-title;
+    font-size: 18px;
+    color: $color-black;
+    transition:
+      color $transition-base,
+      padding-left $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+
+    &--current {
+      color: $color-green;
+    }
+  }
+}
+
+@media (min-width: $desktop-width) {
+  .menu {
+    display: none;
+  }
+}

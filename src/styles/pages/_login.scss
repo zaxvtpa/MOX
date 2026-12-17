@@ -1,0 +1,114 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.auth {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0 24px;
+
+  &__card {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px 24px;
+  }
+
+  &__title {
+    margin-bottom: 6px;
+    font-family: $font-title;
+    font-size: 34px;
+    font-weight: 400;
+    text-align: center;
+    color: $color-green;
+  }
+
+  &__lead {
+    margin-bottom: 24px;
+    text-align: center;
+    color: $color-muted;
+  }
+
+  &__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  &__label {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    font-family: $font-title;
+    font-size: 14px;
+  }
+
+  &__input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 18px;
+    border: 2px solid $color-sage;
+    border-radius: 18px;
+    font-family: $font-text;
+    font-size: 19px;
+    background-color: $color-white;
+    transition: border-color $transition-base;
+
+    &:focus {
+      outline: none;
+      border-color: $color-green;
+    }
+
+    &--error {
+      border-color: $color-error;
+    }
+  }
+
+  &__error {
+    min-height: 20px;
+    font-size: 16px;
+    color: $color-error;
+  }
+
+  &__agree {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 16px;
+
+    input {
+      margin-top: 4px;
+      accent-color: $color-green;
+    }
+  }
+
+  &__switch {
+    margin-top: 20px;
+    font-size: 15px;
+    text-align: center;
+    color: $color-muted;
+  }
+
+  &__switch-btn {
+    font-size: inherit;
+    color: $color-green;
+    text-decoration: underline;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__hint {
+    margin-top: 16px;
+    font-size: 15px;
+    text-align: center;
+    color: $color-muted;
+  }
+}
+
+@media (min-width: $tablet-width) {
+  .auth__card {
+    padding: 44px 48px;
+  }
+}

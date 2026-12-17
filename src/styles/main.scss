@@ -1,0 +1,29 @@
+@use './variables';
+@use './mixins';
+@use './base';
+
+@use './components/icon';
+@use './components/logo';
+@use './components/button';
+@use './components/header';
+@use './components/hero';
+@use './components/menu';
+@use './components/footer';
+@use './components/slider';
+@use './components/section';
+@use './components/plant-card';
+@use './components/banner';
+@use './components/modal';
+@use './components/toast';
+
+@use './pages/home';
+@use './pages/catalog';
+@use './pages/quiz';
+@use './pages/plant';
+@use './pages/care';
+@use './pages/cart';
+@use './pages/login';
+@use './pages/account';
+
+// подключается последним: анимация наведения для всего сайта
+@use './components/hover';

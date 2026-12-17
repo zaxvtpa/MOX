@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Опрос из 5 вопросов: подберем растения под ваш дом" />
+    <title>Подобрать растение — MOX</title>
+    <script>
+      // на случай сбоя скриптов страница не должна остаться скрытой
+      setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+  <body class="page" data-page="quiz">
+    <div id="site-header"></div>
+    <main class="page__main">
+      <section class="hero hero--orchid">
+        <img class="hero__image" src="/images/hero/orchid.webp" alt="" />
+        <div class="hero__inner">
+          <h1 class="hero__title">Давай найдем растение для твоего дома</h1>
+          <p class="hero__text">ответь на несколько вопросов о своем пространстве и привычках ухода. Мы подберем растения, которые подойдут именно тебе</p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0">
+        <div class="section__inner">
+          <div class="quiz" id="quiz" aria-live="polite"></div>
+          <div class="results" id="results" hidden></div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

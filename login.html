@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Вход в личный кабинет и регистрация" />
+    <title>Вход — MOX</title>
+    <script>
+      // на случай сбоя скриптов страница не должна остаться скрытой
+      setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+  <body class="page" data-page="login">
+    <div id="site-header"></div>
+    <main class="page__main">
+      <section class="section" style="padding-top:8px">
+        <div class="section__inner">
+          <div class="auth">
+            <div class="card auth__card">
+              <h1 class="auth__title" id="auth-title">Вход</h1>
+              <p class="auth__lead" id="auth-lead"></p>
+
+              <form class="auth__form" id="login-form" novalidate>
+                <label class="auth__label">Номер телефона
+                  <input class="auth__input" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" />
+                </label>
+                <label class="auth__label">Пароль
+                  <input class="auth__input" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" />
+                </label>
+                <p class="auth__error" aria-live="polite"></p>
+                <button type="submit" class="button button--block">Войти</button>
+              </form>
+
+              <form class="auth__form" id="register-form" novalidate hidden>
+                <label class="auth__label">Имя
+                  <input class="auth__input" name="name" type="text" placeholder="Как вас зовут" autocomplete="name" />
+                </label>
+                <label class="auth__label">Номер телефона
+                  <input class="auth__input" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" />
+                </label>
+                <label class="auth__label">Электронная почта
+                  <input class="auth__input" name="email" type="email" placeholder="name@mail.ru" autocomplete="email" />
+                </label>
+                <label class="auth__label">Пароль
+                  <input class="auth__input" name="password" type="password" placeholder="Не короче 6 символов" autocomplete="new-password" />
+                </label>
+                <label class="auth__label">Повторите пароль
+                  <input class="auth__input" name="repeat" type="password" placeholder="Ещё раз пароль" autocomplete="new-password" />
+                </label>
+                <label class="auth__agree"><input type="checkbox" name="agree" /><span>Согласен на обработку персональных данных</span></label>
+                <p class="auth__error" aria-live="polite"></p>
+                <button type="submit" class="button button--block">Зарегистрироваться</button>
+              </form>
+
+              <p class="auth__switch" id="auth-switch"></p>
+              <p class="auth__hint">Демо-вход: +7 (900) 000-00-00, пароль mox2026</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

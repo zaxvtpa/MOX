@@ -1,0 +1,116 @@
+@use '../variables' as *;
+
+// ЕДИНОЕ МЕСТО для анимации «подпрыгивания» при наведении.
+// Цвета (фиолетовый #68299F) заданы в компонентах, здесь — движение.
+// Файл подключается последним, поэтому перебивает остальные transition.
+
+// кнопки, плашки, варианты ответа
+.button,
+.header__login,
+.search__submit,
+.footer__submit,
+.quiz__option,
+.quiz__btn,
+.picker__item,
+.calendar__day,
+.calendar__switch-btn,
+.calendar__arrow,
+.task__status,
+.greeting__logout,
+.qty__btn {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.button:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
+}
+
+// иконки и ссылки
+.icon-button,
+.header__burger,
+.nav-link,
+.footer__link,
+.footer__text,
+.footer__legal,
+.menu__link,
+.link-arrow,
+.filters__reset,
+.collection__delete,
+.menu__close,
+.modal__close,
+.auth__switch-btn {
+  display: inline-block;
+  transition-property: color, background-color, transform;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+// элементы, которые должны оставаться блочными или flex
+.icon-button,
+.menu__link,
+.link-arrow {
+  display: inline-flex;
+}
+
+.menu__link {
+  display: block;
+}
+
+.logo {
+  transition-property: color, transform;
+  transition-duration: 0.25s;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.catalog__more-btn:hover {
+  transform: translateY(4px);
+}
+
+// карточки: приподнимаются, тень становится плотнее, фото чуть увеличивается
+.plant-card,
+.topics__card,
+.articles__card {
+  transition-property: transform, box-shadow, color;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.26);
+  }
+}
+
+.plant-card__image {
+  transition: transform 0.5s ease;
+}
+
+.plant-card:hover .plant-card__image {
+  transform: scale(1.05);
+}
+
+// точки слайдера
+.slider-dots .swiper-pagination-bullet {
+  transition-property: background-color, transform;
+  transition-duration: 0.25s;
+
+  &:hover {
+    transform: scale(1.3);
+  }
+}

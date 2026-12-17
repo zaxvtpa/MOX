@@ -1,0 +1,247 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Основные темы: все карточки одного размера (строка сетки растягивает их по самой высокой)
+.topics {
+  display: grid;
+  gap: 14px;
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 190px;
+    padding: 22px 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__icon {
+    margin-bottom: 10px;
+    font-size: 38px;
+    color: $color-green;
+    transition: color $transition-base;
+  }
+
+  &__card:hover &__icon,
+  &__card:hover &__title {
+    color: $color-purple;
+  }
+
+  &__title {
+    margin-bottom: 6px;
+    font-family: $font-title;
+    font-size: 20px;
+    font-weight: 400;
+    color: $color-green;
+    transition: color $transition-base;
+  }
+
+  &__text {
+    font-size: 16px;
+  }
+
+  // подробный текст раскрывается по клику на карточку
+  &__more {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    transition: grid-template-rows 0.35s ease;
+    text-align: left;
+    font-size: 16px;
+    color: $color-black;
+
+    > div {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    ul {
+      padding: 12px 0 0 18px;
+      list-style: disc;
+    }
+  }
+
+  &__card--open &__more {
+    grid-template-rows: 1fr;
+  }
+
+  @media (min-width: $desktop-width) {
+    // align-items: start — каждая карточка раскрывается отдельно, соседние не растягиваются;
+    // одинаковый размер в закрытом виде обеспечивает min-height
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: r(50);
+
+    &__card {
+      min-height: r(440);
+      padding: r(50) r(36);
+    }
+
+    &__icon {
+      margin-bottom: r(24);
+      font-size: r(90);
+    }
+
+    &__title {
+      margin-bottom: r(14);
+      font-size: r(44);
+    }
+
+    &__text {
+      font-size: r(28);
+    }
+
+    &__more {
+      font-size: r(26);
+    }
+
+    &__more ul {
+      padding-top: r(24);
+      padding-left: r(30);
+    }
+  }
+}
+
+// Советы для начинающих: цифры тёмно-зелёные, текст белый
+.tips-list {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 22px;
+    background-color: $color-sage;
+  }
+
+  &__num {
+    flex-shrink: 0;
+    font-family: $font-title;
+    font-size: 32px;
+    line-height: 1;
+    color: $color-green;
+  }
+
+  &__text {
+    font-size: 17px;
+    color: $color-white;
+  }
+
+  @media (min-width: $desktop-width) {
+    gap: r(28);
+    max-width: r(1500);
+
+    &__item {
+      gap: r(40);
+      padding: r(40) r(56);
+      border-radius: r(60);
+    }
+
+    &__num {
+      font-size: r(84);
+    }
+
+    &__text {
+      font-size: r(36);
+    }
+  }
+}
+
+.articles {
+  display: grid;
+  gap: 16px;
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+
+  &__body {
+    padding: 16px 18px 20px;
+  }
+
+  &__tag {
+    font-size: 14px;
+    color: $color-green;
+  }
+
+  &__title {
+    margin: 4px 0 6px;
+    font-family: $font-title;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  &__full {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+    color: $color-black;
+
+    > p {
+      min-height: 0;
+      overflow: hidden;
+    }
+  }
+
+  &__card--open &__full {
+    grid-template-rows: 1fr;
+    margin-top: 10px;
+  }
+
+  @media (min-width: $desktop-width) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: r(50);
+
+    &__img {
+      height: r(340);
+    }
+
+    // у всех статей в закрытом виде одинаковая высота заголовка
+    &__title {
+      min-height: 3.5em;
+    }
+
+    &__body {
+      padding: r(32) r(38) r(40);
+    }
+
+    &__tag {
+      font-size: r(24);
+    }
+
+    &__title {
+      margin: r(8) 0 r(12);
+      font-size: r(36);
+    }
+
+    &__full {
+      font-size: r(26);
+    }
+  }
+}

@@ -1,0 +1,73 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Логотип MOX + слоган «не так уж плох» (шрифт Madelyn)
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: $color-green;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-purple;
+  }
+
+  &__mark {
+    display: block;
+    width: 54px;
+    aspect-ratio: 103 / 57;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__slogan {
+    margin-top: 1px;
+    font-family: $font-script;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    color: $color-black;
+    transition: color $transition-base;
+  }
+
+  &:hover &__slogan {
+    color: $color-purple;
+  }
+
+  // в подвале логотип крупнее и стоит слева
+  &--footer {
+    align-items: flex-start;
+  }
+
+  &--footer &__mark {
+    width: 70px;
+  }
+
+  &--footer &__slogan {
+    font-size: 15px;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__mark {
+      width: r(176);
+    }
+
+    &__slogan {
+      margin-top: r(2);
+      font-size: r(30);
+    }
+
+    &--footer &__mark {
+      width: r(200);
+    }
+
+    &--footer &__slogan {
+      font-size: r(34);
+    }
+  }
+}

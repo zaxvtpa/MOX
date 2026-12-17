@@ -1,0 +1,53 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Точки пагинации Swiper (общий вид для всех слайдеров сайта)
+.slider-dots.swiper-pagination {
+  position: static;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+
+  .swiper-pagination-bullet {
+    width: 9px;
+    height: 9px;
+    margin: 0;
+    background-color: $color-sage;
+    opacity: 1;
+    transition: background-color $transition-base;
+
+    &:hover {
+      background-color: $color-purple;
+    }
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: $color-green;
+  }
+}
+
+// Слайдер работает только на мобилке: по одной карточке, соседние не видны.
+// На десктопе это обычная сетка.
+.mobile-slider {
+  .swiper-wrapper {
+    box-sizing: border-box;
+  }
+
+  .swiper-slide {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: $desktop-width) {
+    overflow: visible; // иначе .swiper обрезает тени карточек
+
+    .swiper-slide {
+      width: auto;
+    }
+
+    .slider-dots {
+      display: none;
+    }
+  }
+}

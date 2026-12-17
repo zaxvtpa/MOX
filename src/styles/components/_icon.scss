@@ -1,0 +1,77 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Inline-иконки из icons.js. Цвет = currentColor, размер = font-size родителя.
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  // иконка-листок на кнопках шире, чем выше
+  &--leaf {
+    width: 2em;
+    height: 1em;
+  }
+}
+
+// Кнопка-иконка (избранное, корзина, уведомления...).
+// При наведении и когда она «включена» меняется только цвет самой иконки.
+.icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-size: 22px;
+  color: $color-green;
+  transition: color $transition-base;
+
+  &:hover,
+  &--active {
+    color: $color-purple;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 8px;
+    font-family: $font-title;
+    font-size: 9px;
+    line-height: 15px;
+    text-align: center;
+    color: $color-white;
+    background-color: $color-purple;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  @media (min-width: $desktop-width) {
+    width: r(52);
+    height: r(52);
+    font-size: r(40);
+
+    &__badge {
+      top: r(-2);
+      right: r(-4);
+      min-width: r(24);
+      height: r(24);
+      border-radius: r(12);
+      font-size: r(14);
+      line-height: r(24);
+    }
+  }
+}

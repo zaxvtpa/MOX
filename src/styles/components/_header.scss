@@ -1,0 +1,169 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.header {
+  position: relative;
+  z-index: 30;
+
+  // мобильная шапка: бургер слева, логотип строго по центру, иконки справа
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding: 0 10px;
+  }
+
+  &__side {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &__logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__nav {
+    display: none;
+  }
+
+  &__burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    padding: 0 5px;
+
+    span {
+      display: block;
+      height: 3px;
+      border-radius: 2px;
+      background-color: $color-green;
+      transition: background-color $transition-base;
+    }
+
+    &:hover span {
+      background-color: $color-purple;
+    }
+  }
+
+  // кнопка «Войти»
+  &__login {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    margin: 0 3px;
+    padding: 0 9px;
+    border-radius: 11px;
+    font-family: $font-title;
+    font-size: 11px;
+    color: $color-green;
+    background-color: $color-white;
+    white-space: nowrap;
+    transition:
+      color $transition-base,
+      background-color $transition-base;
+
+    &:hover {
+      color: $color-white;
+      background-color: $color-purple;
+    }
+  }
+
+  // имя пользователя — только в шапке личного кабинета на десктопе
+  &__user {
+    display: none;
+  }
+
+  // избранное и корзина: на мобилке стоят справа от бургера, на десктопе — справа
+  &__mobile-only {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__desktop-only {
+    display: none;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: r(60);
+      padding: 0 r(135);
+    }
+
+    &__logo {
+      position: static;
+      transform: none;
+    }
+
+    &__nav {
+      display: flex;
+      justify-content: center;
+      gap: r(56);
+    }
+
+    &__side--left {
+      display: none;
+    }
+
+    &__side--right {
+      gap: r(14);
+    }
+
+    &__login {
+      height: r(44);
+      margin: 0 r(6);
+      padding: 0 r(26);
+      border-radius: r(22);
+      font-size: r(22);
+    }
+
+    &__user {
+      display: inline;
+      font-family: $font-title;
+      font-size: r(22);
+      color: $color-green;
+    }
+
+    &__desktop-only {
+      display: inline-flex;
+    }
+
+    &__mobile-only {
+      display: none;
+    }
+  }
+}
+
+.nav-link {
+  font-family: $font-title;
+  font-size: 14px;
+  color: $color-green;
+  white-space: nowrap;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-purple;
+  }
+
+  // страница, на которой мы сейчас
+  &--current {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+
+  @media (min-width: $desktop-width) {
+    font-size: r(23);
+  }
+}

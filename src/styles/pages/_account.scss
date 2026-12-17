@@ -1,0 +1,903 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.greeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+
+  &__title {
+    font-family: $font-title;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  &__text {
+    margin-top: 12px;
+    font-family: $font-title;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  @media (min-width: $desktop-width) {
+    padding-top: r(10);
+
+    &__title {
+      font-size: r(92);
+      line-height: 1.12;
+    }
+
+    &__text {
+      margin-top: r(30);
+      font-size: r(40);
+    }
+
+  }
+}
+
+// ===== Сводка: на мобилке слайдер, по одной плитке =====
+.stats {
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 190px;
+    min-height: 170px;
+    margin: 0 auto;
+    padding: 18px 12px 14px;
+    border-radius: 28px;
+    text-align: center;
+    background-color: $color-sage;
+  }
+
+  &__label {
+    font-family: $font-title;
+    font-size: 19px;
+    line-height: 1.1;
+    color: $color-green;
+  }
+
+  &__value {
+    font-family: $font-title;
+    font-size: 56px;
+    line-height: 1;
+    color: $color-white;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(4, r(320));
+      justify-content: center;
+      gap: r(77);
+    }
+
+    &__item {
+      width: auto;
+      min-height: r(320);
+      padding: r(36) r(20) r(30);
+      border-radius: r(70);
+    }
+
+    &__label {
+      font-size: r(38);
+    }
+
+    &__value {
+      font-size: r(100);
+    }
+  }
+}
+
+// ===== Коллекция =====
+.collection {
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: 330px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 12px 12px 16px;
+    border-radius: 28px;
+    background-color: $color-white;
+    box-shadow: $shadow-card;
+  }
+
+  &__media {
+    overflow: hidden;
+    aspect-ratio: 1 / 1.1;
+    border-radius: 20px;
+    background-color: #efefed;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // удалить растение из коллекции
+  &__delete {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 15px;
+    color: $color-gray;
+    background-color: rgba(255, 255, 255, 0.85);
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__name {
+    margin-top: 10px;
+    font-family: $font-title;
+    font-size: 22px;
+    font-weight: 400;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  &__latin {
+    font-size: 17px;
+    text-align: center;
+  }
+
+  &__date {
+    margin: 2px 0 4px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  &__state {
+    margin-bottom: 6px;
+    font-size: 17px;
+    text-align: center;
+  }
+
+  &__water {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 17px;
+
+    &--soon {
+      color: $color-hard;
+    }
+  }
+
+  &__add {
+    display: flex;
+    justify-content: center;
+    margin-top: 26px;
+  }
+
+  .collection__card .button {
+    margin-top: auto;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: r(50) r(36);
+    }
+
+    &__card {
+      max-width: none;
+      padding: r(30);
+      border-radius: r(60);
+    }
+
+    &__media {
+      border-radius: r(40);
+    }
+
+    &__delete {
+      top: r(46);
+      right: r(46);
+      width: r(54);
+      height: r(54);
+      font-size: r(26);
+    }
+
+    &__name {
+      margin-top: r(16);
+      font-size: r(42);
+    }
+
+    &__latin {
+      font-size: r(27);
+    }
+
+    &__date {
+      font-size: r(20);
+    }
+
+    &__state {
+      margin-bottom: r(10);
+      font-size: r(28);
+    }
+
+    &__water {
+      gap: r(12);
+      margin-bottom: r(18);
+      font-size: r(30);
+    }
+
+    &__add {
+      margin-top: r(60);
+    }
+  }
+}
+
+// ===== Календарь =====
+.calendar {
+  padding: 16px 12px 18px;
+  border-radius: 24px;
+  background-color: $color-sage;
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__month {
+    min-width: 150px;
+    font-family: $font-title;
+    font-size: 17px;
+    text-align: center;
+    color: $color-green;
+  }
+
+  &__arrow {
+    width: 32px;
+    height: 32px;
+    font-family: $font-title;
+    font-size: 22px;
+    color: $color-green;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__switch {
+    display: flex;
+    padding: 3px;
+    border-radius: 18px;
+    background-color: $color-white;
+  }
+
+  &__switch-btn {
+    padding: 4px 14px;
+    border-radius: 15px;
+    font-family: $font-title;
+    font-size: 12px;
+    color: $color-green;
+    transition:
+      background-color $transition-base,
+      color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+
+    &--active,
+    &--active:hover {
+      color: $color-white;
+      background-color: $color-green;
+    }
+  }
+
+  &__weekdays,
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+
+  &__weekdays {
+    margin-bottom: 5px;
+    font-family: $font-title;
+    font-size: 11px;
+    text-align: center;
+    color: $color-green;
+  }
+
+  &__day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 3px;
+    min-height: 46px;
+    padding: 5px 1px;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: rgba(255, 255, 255, 0.55);
+    transition:
+      background-color $transition-base,
+      color $transition-base;
+
+    &:hover {
+      color: $color-white;
+      background-color: $color-purple;
+    }
+
+    // пустые клетки до 1-го числа: дней чужого месяца не показываем
+    &--empty {
+      visibility: hidden;
+    }
+
+    &--today {
+      box-shadow: inset 0 0 0 2px $color-green;
+    }
+
+    &--selected,
+    &--selected:hover {
+      color: $color-white;
+      background-color: $color-green;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  // значки задач (те же иконки, что в карточках задач): у каждого вида своя иконка и цвет
+  &__mark {
+    display: inline-flex;
+    font-size: 15px;
+    color: $color-green;
+
+    svg * {
+      stroke-width: 5;
+    }
+  }
+
+  &__day--selected &__mark,
+  &__day:hover &__mark {
+    color: $color-white;
+  }
+
+  &__mark--water {
+    color: #2f86c9;
+  }
+
+  &__mark--feed {
+    color: $color-medium;
+  }
+
+  &__mark--repot {
+    color: #8a5a34;
+  }
+
+  &__mark--prune {
+    color: #b24f8c;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: $color-green;
+  }
+
+  &__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  @media (min-width: $desktop-width) {
+    max-width: r(1613);
+    margin: 0 auto;
+    padding: r(60) r(70) r(60);
+    border-radius: r(70);
+
+    &__bar {
+      margin-bottom: r(30);
+    }
+
+    &__month {
+      min-width: r(380);
+      font-size: r(46);
+    }
+
+    &__arrow {
+      width: r(60);
+      height: r(60);
+      font-size: r(48);
+    }
+
+    &__switch {
+      padding: r(6);
+      border-radius: r(40);
+    }
+
+    &__switch-btn {
+      padding: r(10) r(34);
+      border-radius: r(34);
+      font-size: r(26);
+    }
+
+    &__weekdays,
+    &__grid {
+      gap: r(10);
+    }
+
+    &__weekdays {
+      margin-bottom: r(12);
+      font-size: r(26);
+    }
+
+    &__day {
+      gap: r(8);
+      min-height: r(120);
+      padding: r(14) r(4);
+      border-radius: r(26);
+      font-size: r(32);
+    }
+
+    &__mark {
+      font-size: r(34);
+    }
+
+    &__legend {
+      gap: r(10) r(44);
+      margin-top: r(30);
+      font-size: r(26);
+    }
+  }
+}
+
+// ===== Задачи выбранного дня =====
+.tasks {
+  &__hint {
+    padding: 8px 0;
+    font-family: $font-title;
+    font-size: 14px;
+    text-align: center;
+    color: $color-gray;
+  }
+
+  @media (min-width: $desktop-width) {
+    display: grid;
+    gap: r(50);
+    max-width: r(1430);
+    margin: 0 auto;
+
+    &__hint {
+      font-size: r(34);
+    }
+  }
+}
+
+.task {
+  display: flex;
+  align-items: stretch;
+  height: 130px;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: $shadow-card;
+  background: linear-gradient(90deg, $color-white 0%, $color-white 20%, #5c8a2e 100%);
+
+  &__when {
+    display: flex;
+    flex: 0 0 38%;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding-left: 14px;
+    font-family: $font-title;
+    font-size: 17px;
+    line-height: 1.05;
+    color: $color-green;
+  }
+
+  // иконка рядом с днём: у каждого вида задач своя
+  &__icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    font-size: 28px;
+
+    svg * {
+      stroke-width: 5;
+    }
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 10px 0 6px;
+    font-family: $font-title;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: right;
+    color: $color-white;
+  }
+
+  &__status {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    color: $color-green;
+    background-color: rgba(255, 255, 255, 0.6);
+    transition:
+      background-color $transition-base,
+      color $transition-base;
+
+    &:hover {
+      color: $color-white;
+      background-color: $color-purple;
+    }
+
+    &--done {
+      color: $color-white;
+      background-color: $color-green;
+    }
+  }
+
+  &__photo {
+    flex: 0 0 26%;
+    width: 26%;
+    object-fit: cover;
+  }
+
+  &--dark {
+    background: linear-gradient(90deg, $color-green 0%, #6f9948 45%, #dfe8d6 100%);
+  }
+
+  &--dark &__when {
+    color: $color-white;
+  }
+
+  &--dark &__main {
+    color: $color-green;
+  }
+
+  @media (min-width: $desktop-width) {
+    height: r(244);
+    border-radius: r(66);
+
+    &__when {
+      flex: 0 0 r(520);
+      gap: r(24);
+      padding-left: r(80);
+      font-size: r(66);
+    }
+
+    &__icon {
+      flex: 0 0 r(72);
+      width: r(72);
+      height: r(72);
+      font-size: r(72);
+    }
+
+    &__main {
+      gap: r(18);
+      padding: 0 r(36) 0 0;
+      font-size: r(34);
+    }
+
+    &__status {
+      padding: r(8) r(34);
+      border-radius: r(28);
+      font-size: r(28);
+    }
+
+    &__photo {
+      flex: 0 0 r(228);
+      width: r(228);
+    }
+  }
+}
+
+// ===== Полезные советы =====
+.advice {
+  &__card {
+    max-width: 330px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 18px 16px 20px;
+    border-radius: 24px;
+    background-color: $color-sage-light;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__img {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    font-family: $font-title;
+    font-size: 19px;
+    font-weight: 400;
+    color: $color-green;
+    overflow-wrap: anywhere;
+  }
+
+  &__tips {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-left: 18px;
+    font-size: 16px;
+    list-style: disc;
+  }
+
+  &__schedule {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid $color-sage;
+    font-size: 15px;
+  }
+
+  &__schedule-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    // значения («раз в год», «только сухие кончики») выровнены по правому краю
+    > span:last-child {
+      text-align: right;
+    }
+  }
+
+  &__schedule-key {
+    font-family: $font-title;
+    font-size: 12px;
+    color: $color-green;
+  }
+
+  @media (min-width: $desktop-width) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: r(36);
+
+    &__card {
+      max-width: none;
+      padding: r(40) r(34) r(44);
+      border-radius: r(56);
+    }
+
+    &__head {
+      gap: r(22);
+      margin-bottom: r(24);
+    }
+
+    &__img {
+      width: r(110);
+      height: r(110);
+      border-radius: r(30);
+    }
+
+    &__name {
+      font-size: r(34);
+    }
+
+    &__tips {
+      gap: r(12);
+      padding-left: r(30);
+      font-size: r(26);
+    }
+
+    &__schedule {
+      gap: r(10);
+      margin-top: r(26);
+      padding-top: r(22);
+      font-size: r(24);
+    }
+
+    &__schedule-key {
+      font-size: r(20);
+    }
+  }
+}
+
+// ===== Уведомления (окошко у колокольчика) =====
+.notify {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  &__panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: -50px;
+    z-index: 60;
+    width: 280px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background-color: $color-white;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity $transition-base,
+      visibility 0s linear 0.25s;
+
+    &--open {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+  }
+
+  &__title {
+    margin-bottom: 6px;
+    font-family: $font-title;
+    font-size: 15px;
+  }
+
+  &__item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid $color-sage-light;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 18px;
+    color: $color-green;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__panel {
+      right: r(-60);
+      width: r(560);
+      padding: r(28) r(32);
+      border-radius: r(40);
+    }
+
+    &__title {
+      font-size: r(30);
+    }
+
+    &__item {
+      padding: r(14) 0;
+      font-size: r(26);
+    }
+
+    &__icon {
+      font-size: r(34);
+    }
+  }
+}
+
+// ===== Окно «Добавить растение» =====
+.picker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    border-radius: 18px;
+    text-align: center;
+    background-color: $color-sage-light;
+    transition:
+      color $transition-base,
+      background-color $transition-base;
+
+    &:hover {
+      color: $color-white;
+      background-color: $color-purple;
+    }
+
+    &--added {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin-top: 5px;
+    font-family: $font-title;
+    font-size: 13px;
+  }
+
+  @media (min-width: $desktop-width) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ===== Выход из аккаунта: в самом низу страницы по центру =====
+.logout {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+
+  &__btn {
+    padding: 8px 24px;
+    border: 2px solid $color-green;
+    border-radius: 20px;
+    font-family: $font-title;
+    font-size: 13px;
+    color: $color-green;
+    transition:
+      color $transition-base,
+      background-color $transition-base,
+      border-color $transition-base;
+
+    &:hover {
+      color: $color-white;
+      border-color: $color-purple;
+      background-color: $color-purple;
+    }
+  }
+
+  @media (min-width: $desktop-width) {
+    padding-top: r(20);
+
+    &__btn {
+      padding: r(14) r(48);
+      border-radius: r(40);
+      font-size: r(26);
+    }
+  }
+}

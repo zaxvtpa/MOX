@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MOX: подбор комнатных растений, каталог и уход за ними" />
+    <title>MOX — найди растение для своего дома</title>
+    <script>
+      // на случай сбоя скриптов страница не должна остаться скрытой
+      setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+  <body class="page" data-page="home">
+    <div id="site-header"></div>
+    <main class="page__main">
+      <section class="hero hero--home">
+        <img class="hero__image" src="/images/hero/monstera-hero.webp" alt="" />
+        <div class="hero__inner">
+          <h1 class="hero__title">Найди растение, которое идеально подойдет твоему дому</h1>
+          <div class="hero__bottom">
+            <div class="hero__actions"><a class="button button--hero" href="/quiz.html"><span>Подобрать<br />растение</span><span class="icon icon--leaf button__icon" data-icon="leaf"></span></a></div>
+            <p class="hero__text">подберем комнатные растения с учетом освещения, пространства и твоего образа жизни. А еще поможем разобраться в уходе за ними</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__inner">
+          <h2 class="section__title">Не знаешь с какого<br />растения начать?</h2>
+          <div class="pains">
+            <article class="card pains__card">
+              <h3 class="pains__title">Сложно выбрать растение?</h3>
+              <div class="pains__image-box"><img class="pains__image" src="/images/home/pot-1.webp" alt="" loading="lazy" /></div>
+              <p class="pains__text">Не знаешь, какое растение подойдет твоей квартире</p>
+            </article>
+            <article class="card pains__card">
+              <h3 class="pains__title">Не знаешь, как ухаживать?</h3>
+              <div class="pains__image-box"><img class="pains__image" src="/images/home/pot-2.webp" alt="" loading="lazy" /></div>
+              <p class="pains__text">Боишься неправильно поливать или размещать растение</p>
+            </article>
+            <article class="card pains__card">
+              <h3 class="pains__title">Забываешь об уходе?</h3>
+              <div class="pains__image-box"><img class="pains__image" src="/images/home/pot-3.webp" alt="" loading="lazy" /></div>
+              <p class="pains__text">Сложно следить за поливом и другими процедурами</p>
+            </article>
+          </div>
+          <p class="tagline"><span class="icon tagline__logo" data-icon="logo"></span> - поможет решить эти проблемы и сделать уход за растениями проще</p>
+        </div>
+      </section>
+
+      <section class="section path">
+        <div class="section__inner">
+          <h2 class="section__title">Твой путь к зеленому дому</h2>
+          <div class="swiper mobile-slider" data-mobile-swiper>
+            <div class="swiper-wrapper path__list">
+              <div class="swiper-slide">
+                <article class="path__card">
+                  <div class="path__head"><span class="icon path__icon" data-icon="search"></span><span>Подбери</span></div>
+                  <p class="path__text">Ответь на несколько вопросов о своем доме</p>
+                  <img class="path__photo" src="/images/home/apartment.webp" alt="" loading="lazy" />
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="path__card path__card--dark">
+                  <div class="path__head"><span class="icon path__icon" data-icon="book"></span><span>Узнай</span></div>
+                  <p class="path__text">Получи рекомендации и изучи уход</p>
+                  <img class="path__photo" src="/images/home/shelf.webp" alt="" loading="lazy" />
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="path__card">
+                  <div class="path__head"><span class="icon path__icon" data-icon="care"></span><span>Заботься</span></div>
+                  <p class="path__text">Добавь растения в коллекцию и получай напоминания</p>
+                  <img class="path__photo" src="/images/home/monstera-leaves.webp" alt="" loading="lazy" />
+                </article>
+              </div>
+            </div>
+            <div class="swiper-pagination slider-dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section popular">
+        <div class="section__inner">
+          <div class="popular__head">
+            <img class="popular__grass" src="/images/home/grass.webp" alt="" loading="lazy" />
+            <h2 class="popular__title">Популярные комнатные растения</h2>
+          </div>
+          <div class="plant-grid" id="popular-grid"></div>
+          <div class="popular__more"><a class="link-arrow" href="/catalog.html">Смотреть весь каталог <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <section class="section why">
+        <div class="section__inner">
+          <h2 class="section__title">Почему мы?</h2>
+          <div class="swiper mobile-slider" data-mobile-swiper>
+            <div class="swiper-wrapper why__list">
+              <div class="swiper-slide">
+                <article class="why__card">
+                  <img class="why__leaf" src="/images/home/leaf-1.webp" alt="" loading="lazy" />
+                  <span class="why__num" aria-hidden="true">01</span>
+                  <p class="why__text">Персональный подбор растений</p>
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="why__card">
+                  <img class="why__leaf" src="/images/home/leaf-2.webp" alt="" loading="lazy" />
+                  <span class="why__num" aria-hidden="true">02</span>
+                  <p class="why__text">Простые инструкции по уходу</p>
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="why__card">
+                  <img class="why__leaf" src="/images/home/leaf-3.webp" alt="" loading="lazy" />
+                  <span class="why__num" aria-hidden="true">03</span>
+                  <p class="why__text">Удобное управление коллекцией</p>
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="why__card">
+                  <img class="why__leaf" src="/images/home/leaf-4.webp" alt="" loading="lazy" />
+                  <span class="why__num" aria-hidden="true">04</span>
+                  <p class="why__text">Напоминания о важных процедурах</p>
+                </article>
+              </div>
+            </div>
+            <div class="swiper-pagination slider-dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__inner">
+          <h2 class="section__title">Готов добавить немного<br />зелени в свою жизнь?</h2>
+          <div class="banner" style="background-image: url('/images/home/banner-leaves.webp')">
+            <p class="banner__title">Начни с подбора растения, которое подойдет именно тебе</p>
+            <a class="button button--hero button--white" href="/quiz.html"><span>Подобрать<br />растение</span><span class="icon icon--leaf button__icon" data-icon="leaf"></span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

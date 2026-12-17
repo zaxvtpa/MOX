@@ -1,0 +1,49 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.section {
+  padding: 24px 0;
+
+  &__inner {
+    @include container;
+  }
+
+  &__title {
+    @include section-title;
+  }
+
+  &__lead {
+    max-width: 640px;
+    margin: -16px auto 28px;
+    font-family: $font-title;
+    font-size: 16px;
+    text-align: center;
+    color: $color-green;
+  }
+
+  // последний блок страницы не должен отодвигать подвал
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  @media (min-width: $desktop-width) {
+    padding: r(50) 0;
+
+    &__lead {
+      max-width: none;
+      margin: r(-40) auto r(60);
+      font-size: r(46);
+    }
+  }
+}
+
+// Белая карточка с тенью
+.card {
+  border-radius: 28px;
+  background-color: $color-white;
+  box-shadow: $shadow-card;
+
+  @media (min-width: $desktop-width) {
+    border-radius: r(60);
+  }
+}

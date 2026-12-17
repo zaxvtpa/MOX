@@ -1,0 +1,80 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Баннер с кнопкой «Подобрать растение»
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 250px;
+  padding: 28px 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: center;
+  background-color: $color-sage;
+  background-position: center;
+  background-size: cover;
+
+  > * {
+    position: relative;
+  }
+
+  &__title {
+    max-width: 15em;
+    font-family: $font-title;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: $color-white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  // светлый баннер из каталога
+  &--light {
+    background-color: #eef2ea;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  &--light &__title {
+    max-width: 9em;
+    font-size: 26px;
+    color: $color-black;
+    text-shadow: none;
+  }
+
+  &__text {
+    max-width: 17em;
+    font-family: $font-title;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  @media (min-width: $desktop-width) {
+    gap: r(44);
+    min-height: r(790);
+    padding: r(60);
+    border-radius: r(92);
+
+    &__title {
+      font-size: r(44);
+    }
+
+    &--light &__title {
+      font-size: r(100);
+    }
+
+    &__text {
+      max-width: r(900);
+      font-size: r(38);
+    }
+  }
+}

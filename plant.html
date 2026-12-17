@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Подробная информация о растении" />
+    <title>Растение — MOX</title>
+    <script>
+      // на случай сбоя скриптов страница не должна остаться скрытой
+      setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+  <body class="page" data-page="plant">
+    <div class="plant-hero">
+      <div id="site-header"></div>
+      <div class="plant" id="plant-root"></div>
+    </div>
+    <main class="page__main"></main>
+    <div id="site-footer"></div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

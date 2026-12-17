@@ -1,0 +1,43 @@
+@use 'sass:math';
+@use 'variables' as *;
+
+// Размеры десктопа задаём в пикселях макета (1920px). Функция переводит их в rem,
+// а в десктопной вёрстке 1rem растёт и сжимается вместе с шириной окна (см. _base.scss),
+// поэтому сайт на любом широком экране выглядит как макет.
+@function r($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+
+  @media (min-width: $desktop-width) {
+    max-width: 1920px;
+    padding: 0 r(105);
+  }
+}
+
+// Заголовок секции (Macherie, по центру)
+@mixin section-title {
+  margin: 0 0 28px;
+  font-family: $font-title;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  color: $color-black;
+
+  @media (min-width: $desktop-width) {
+    margin-bottom: r(70);
+    font-size: r(84);
+    line-height: 1.28;
+  }
+}

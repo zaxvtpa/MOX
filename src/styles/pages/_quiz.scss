@@ -1,0 +1,163 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Опрос: почти квадратная плашка по центру
+.quiz {
+  padding: 24px 16px 22px;
+  border-radius: 24px;
+  background-color: $color-sage;
+
+  &__counter {
+    margin-bottom: 10px;
+    font-family: $font-title;
+    font-size: 14px;
+    text-align: center;
+    color: $color-white;
+  }
+
+  &__question {
+    margin-bottom: 22px;
+    font-family: $font-title;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: $color-green;
+  }
+
+  &__options {
+    display: grid;
+    gap: 10px;
+  }
+
+  &__option {
+    min-height: 52px;
+    padding: 10px 20px;
+    border-radius: 22px;
+    font-family: $font-title;
+    font-size: 14px;
+    text-align: left;
+    background-color: $color-white;
+    transition:
+      background-color $transition-base,
+      color $transition-base;
+
+    &:hover {
+      color: $color-white;
+      background-color: $color-purple;
+    }
+
+    &--selected,
+    &--selected:hover {
+      color: $color-white;
+      background-color: $color-green;
+    }
+  }
+
+  // кнопки «Назад», «Продолжить», «Завершить опрос» стоят по центру
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 24px;
+  }
+
+  &__btn {
+    font-family: $font-title;
+    font-size: 17px;
+    color: $color-white;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+
+    &--next {
+      color: $color-green;
+    }
+  }
+
+  @media (min-width: $desktop-width) {
+    max-width: r(1400);
+    min-height: r(1060);
+    margin: 0 auto;
+    padding: r(70) r(100) r(60);
+    border-radius: r(80);
+    display: flex;
+    flex-direction: column;
+
+    &__counter {
+      margin-bottom: r(30);
+      font-size: r(32);
+    }
+
+    &__question {
+      margin-bottom: r(60);
+      font-size: r(82);
+      line-height: 1.15;
+    }
+
+    &__options {
+      grid-template-columns: 1fr 1fr;
+      gap: r(36) r(56);
+    }
+
+    &__option {
+      min-height: r(150);
+      padding: r(20) r(56);
+      border-radius: r(56);
+      font-size: r(34);
+    }
+
+    // последний нечётный вариант по центру
+    &__option:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 50%;
+      text-align: center;
+    }
+
+    &__nav {
+      gap: r(260);
+      margin-top: auto;
+      padding-top: r(60);
+    }
+
+    &__btn {
+      font-size: r(42);
+    }
+  }
+}
+
+.results {
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  &__title {
+    @include section-title;
+    margin-bottom: 0;
+  }
+
+  // на мобилке — слайдер, на десктопе — сетка из четырёх
+  @media (min-width: $desktop-width) {
+    &__head {
+      gap: r(30);
+      margin-bottom: r(60);
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: r(60) r(36);
+    }
+  }
+
+  &__grid .plant-card {
+    height: 100%;
+  }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Каталог комнатных растений с поиском и фильтрами" />
+    <title>Каталог растений — MOX</title>
+    <script>
+      // на случай сбоя скриптов страница не должна остаться скрытой
+      setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+  <body class="page" data-page="catalog">
+    <div id="site-header"></div>
+    <main class="page__main">
+      <section class="hero hero--leaves">
+        <img class="hero__image" src="/images/hero/catalog-leaves.webp" alt="" />
+        <div class="hero__inner">
+          <h1 class="hero__title">Найди свое идеальное растение</h1>
+          <p class="hero__text">изучай коллекцию комнатных растений и выбирай подходящие для своего дома</p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0">
+        <div class="section__inner">
+          <form class="search" id="search-form" role="search">
+            <label class="search__field">
+              <span class="icon search__icon" data-icon="search"></span>
+              <input class="search__input" id="search-input" type="search" placeholder="Найти растение" autocomplete="off" aria-label="Поиск растения" />
+            </label>
+            <button class="search__submit" type="submit">Найти</button>
+          </form>
+
+          <div class="catalog__toolbar">
+            <button type="button" class="icon-button catalog__filter-btn" data-modal-open="filters-modal" aria-label="Открыть фильтры"><span class="icon" data-icon="filter"></span></button>
+            <span class="catalog__count" id="catalog-count"></span>
+          </div>
+
+          <div class="plant-grid" id="catalog-grid"></div>
+          <p class="catalog__empty" id="catalog-empty" hidden>Ничего не найдено. Попробуйте изменить запрос или фильтры</p>
+          <div class="catalog__more" id="catalog-more" hidden><button type="button" class="catalog__more-btn" id="catalog-more-btn" aria-label="Показать ещё растения">⌄</button></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__inner">
+          <div class="banner banner--light" style="background-image: url('/images/home/banner-catalog.webp')">
+            <h2 class="banner__title">Не знаешь какое растение выбрать?</h2>
+            <p class="banner__text">ответь на несколько вопросов, и мы подберем растения под твои условия</p>
+            <a class="button button--hero" href="/quiz.html"><span>Пройти<br />подбор</span><span class="icon icon--leaf button__icon" data-icon="leaf"></span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <div class="modal modal--side" id="filters-modal" role="dialog" aria-modal="true" aria-label="Фильтры">
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__panel">
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+        <form class="filters" id="filters-form" novalidate>
+          <div class="filters__head">
+            <h2 class="filters__title">Фильтры</h2>
+            <button type="button" class="filters__reset" id="filters-reset">сбросить</button>
+          </div>
+          <section class="filters__group">
+            <h3 class="filters__group-title"><span class="icon filters__group-icon" data-icon="sun"></span>Освещение</h3>
+            <label class="check"><input class="check__input" type="checkbox" name="light" value="low" /><span>Мало света</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="light" value="medium" /><span>Умеренное</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="light" value="bright" /><span>Яркий рассеянный</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="light" value="direct" /><span>Прямые солнечные лучи</span></label>
+          </section>
+          <section class="filters__group">
+            <h3 class="filters__group-title"><span class="icon filters__group-icon" data-icon="plant"></span>Сложность ухода</h3>
+            <label class="check"><input class="check__input" type="checkbox" name="difficulty" value="easy" /><span>Для начинающих</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="difficulty" value="medium" /><span>Средняя</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="difficulty" value="hard" /><span>Требует особого ухода</span></label>
+          </section>
+          <section class="filters__group">
+            <h3 class="filters__group-title"><span class="icon filters__group-icon" data-icon="ruler"></span>Размер растения</h3>
+            <label class="check"><input class="check__input" type="checkbox" name="size" value="small" /><span>Маленькое</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="size" value="medium" /><span>Среднее</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="size" value="large" /><span>Большое</span></label>
+          </section>
+          <section class="filters__group">
+            <h3 class="filters__group-title"><span class="icon filters__group-icon" data-icon="drop"></span>Полив</h3>
+            <label class="check"><input class="check__input" type="checkbox" name="water" value="rare" /><span>Редкий</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="water" value="moderate" /><span>Умеренный</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="water" value="frequent" /><span>Частый</span></label>
+          </section>
+          <section class="filters__group">
+            <h3 class="filters__group-title"><span class="icon filters__group-icon" data-icon="paw"></span>Безопасность для животных</h3>
+            <label class="check"><input class="check__input" type="checkbox" name="pets" value="safe" /><span>Безопасные</span></label>
+            <label class="check"><input class="check__input" type="checkbox" name="pets" value="toxic" /><span>Не подходит для питомцев</span></label>
+          </section>
+          <section class="filters__group">
+            <h3 class="filters__group-title"><span class="icon filters__group-icon" data-icon="money"></span>Цена</h3>
+            <div class="filters__prices">
+              <input class="filters__price" name="from" type="number" min="0" inputmode="numeric" placeholder="От 0₽" aria-label="Цена от" />
+              <input class="filters__price" name="to" type="number" min="0" inputmode="numeric" placeholder="До 1000₽" aria-label="Цена до" />
+            </div>
+          </section>
+          <button type="submit" class="button button--block button--small" style="margin-top:12px"><span>Показать растения</span></button>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

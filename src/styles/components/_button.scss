@@ -1,0 +1,135 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Все кнопки: при наведении фон становится фиолетовым #68299F
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 22px;
+  border-radius: 18px;
+  font-family: $font-title;
+  font-size: 15px;
+  line-height: 1.1;
+  text-align: left;
+  color: $color-white;
+  background-color: $color-green;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  transition:
+    background-color $transition-base,
+    color $transition-base;
+
+  &:hover,
+  &:active {
+    color: $color-white;
+    background-color: $color-purple;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &__icon {
+    font-size: 16px;
+  }
+
+  // белая кнопка (на баннере)
+  &--white {
+    color: $color-green;
+    background-color: $color-white;
+  }
+
+  // светло-зелёная (второстепенная)
+  &--sage {
+    color: $color-green;
+    background-color: $color-sage;
+    box-shadow: none;
+  }
+
+  // «Подробнее»: узкая, шрифт Cormorant
+  &--small {
+    gap: 10px;
+    min-height: 32px;
+    padding: 3px 16px;
+    border-radius: 16px;
+    font-family: $font-text;
+    font-size: 17px;
+    box-shadow: none;
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  // крупная квадратная кнопка из промо-блока: текст в две строки, листок справа
+  &--hero {
+    gap: 14px;
+    min-height: 56px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    font-size: 13px;
+
+    .button__icon {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: $desktop-width) {
+    gap: r(28);
+    min-height: r(80);
+    padding: r(14) r(48);
+    border-radius: r(34);
+    font-size: r(30);
+    box-shadow: 0 r(6) r(14) rgba(0, 0, 0, 0.25);
+
+    &__icon {
+      font-size: r(34);
+    }
+
+    &--small {
+      gap: r(18);
+      min-height: r(58);
+      padding: r(6) r(30);
+      border-radius: r(29);
+      font-size: r(30);
+      box-shadow: none;
+    }
+
+    &--hero {
+      gap: r(40);
+      min-width: r(555);
+      min-height: r(165);
+      padding: r(30) r(48);
+      border-radius: r(46);
+      font-size: r(46);
+      line-height: 1.15;
+
+      .button__icon {
+        font-size: r(58);
+      }
+    }
+  }
+}
+
+// Текстовая ссылка со стрелкой («Смотреть весь каталог →»)
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: $font-title;
+  font-size: 14px;
+  color: $color-gray;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-purple;
+  }
+
+  @media (min-width: $desktop-width) {
+    gap: r(16);
+    font-size: r(36);
+  }
+}

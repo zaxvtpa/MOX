@@ -1,0 +1,355 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// ===== «Не знаешь с какого растения начать?» =====
+// Все три карточки одного размера: у заголовка, картинки и текста фиксированная высота.
+.pains {
+  display: grid;
+  gap: 18px;
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 18px 16px 22px;
+    text-align: center;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.2em;
+    font-family: $font-title;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: $color-green;
+  }
+
+  &__image-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 130px;
+    margin: 12px 0;
+  }
+
+  &__image {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &__text {
+    min-height: 3.6em;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  @media (min-width: $desktop-width) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: r(77);
+    padding: 0 r(52);
+
+    &__card {
+      max-width: none;
+      padding: r(40) r(30) r(50);
+    }
+
+    &__title {
+      font-size: r(46);
+    }
+
+    &__image-box {
+      height: r(280);
+      margin: r(28) 0;
+    }
+
+    &__text {
+      font-size: r(28);
+    }
+  }
+}
+
+.tagline {
+  max-width: 290px;
+  margin: 26px auto 0;
+  font-family: $font-title;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: $color-green;
+
+  // логотип стоит в одной строке с тире, на одном уровне с текстом
+  &__logo {
+    display: inline-block;
+    width: 34px;
+    height: 19px;
+    margin-right: 2px;
+    vertical-align: -5px;
+  }
+
+  @media (min-width: $desktop-width) {
+    max-width: r(1100);
+    margin-top: r(80);
+    font-size: r(40);
+    line-height: 1.3;
+
+    &__logo {
+      width: r(110);
+      height: r(61);
+      margin-right: r(8);
+      vertical-align: r(-18);
+    }
+  }
+}
+
+// ===== «Твой путь к зелёному дому» =====
+.path {
+  &__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 150px;
+    padding-left: 18px;
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow: $shadow-card;
+    background: linear-gradient(90deg, $color-white 0%, $color-white 18%, #5c8a2e 100%);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: $font-title;
+    font-size: 20px;
+    color: $color-green;
+  }
+
+  &__icon {
+    font-size: 20px;
+  }
+
+  &__text {
+    flex: 1;
+    max-width: 150px;
+    font-family: $font-title;
+    font-size: 11.5px;
+    line-height: 1.25;
+    text-align: right;
+    color: $color-white;
+  }
+
+  &__photo {
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 30%;
+    object-fit: cover;
+  }
+
+  // тёмная: зелёная слева, светлая справа
+  &__card--dark {
+    background: linear-gradient(90deg, $color-green 0%, #6f9948 45%, #dfe8d6 100%);
+  }
+
+  &__card--dark &__head {
+    color: $color-white;
+  }
+
+  &__card--dark &__text {
+    color: $color-green;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__list {
+      display: grid;
+      gap: r(65);
+      max-width: r(1460);
+      margin: 0 auto;
+    }
+
+    &__card {
+      gap: r(20);
+      height: r(250);
+      padding-left: r(80);
+      border-radius: r(70);
+    }
+
+    &__head {
+      gap: r(22);
+      min-width: r(420);
+      font-size: r(68);
+    }
+
+    &__icon {
+      font-size: r(64);
+    }
+
+    &__text {
+      max-width: r(560);
+      padding-right: r(30);
+      font-size: r(36);
+    }
+
+    &__photo {
+      width: r(230);
+    }
+  }
+}
+
+// ===== «Популярные комнатные растения» =====
+.popular {
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  &__grass {
+    flex: 0 0 38%;
+    width: 38%;
+    height: 64px;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+  &__title {
+    flex: 1;
+    font-family: $font-title;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.12;
+    text-align: right;
+  }
+
+  &__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  @media (min-width: $desktop-width) {
+    &__head {
+      gap: r(60);
+      margin-bottom: r(60);
+    }
+
+    &__grass {
+      flex: 0 0 r(886);
+      width: r(886);
+      height: r(288);
+      border-radius: r(80);
+    }
+
+    &__title {
+      font-size: r(92);
+      line-height: 1.12;
+    }
+
+    &__more {
+      margin-top: r(70);
+    }
+  }
+}
+
+// ===== «Почему мы?» =====
+// Внутренние тени вместо обычной: белая сверху-слева и чёрная 25% снизу-справа.
+.why {
+  &__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 140px;
+    padding: 16px 18px 16px 42%;
+    overflow: hidden;
+    border-radius: 24px;
+    background-color: $color-sage;
+    box-shadow:
+      inset 6px 6px 15px rgba(255, 255, 255, 1),
+      inset -6px -6px 15px rgba(0, 0, 0, 0.25);
+  }
+
+  &__leaf {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    z-index: 1;
+    width: 110px;
+    height: auto;
+    transform: translateY(-50%);
+  }
+
+  // цифра наполовину «уходит» за нижний край карточки
+  &__num {
+    position: absolute;
+    bottom: -50px;
+    left: 10px;
+    z-index: 2;
+    font-family: $font-title;
+    font-size: 108px;
+    line-height: 1;
+    color: $color-white;
+  }
+
+  &__text {
+    position: relative;
+    z-index: 2;
+    max-width: 150px;
+    font-family: $font-title;
+    font-size: 15px;
+    line-height: 1.2;
+    text-align: right;
+    color: $color-white;
+  }
+
+  @media (min-width: $desktop-width) {
+    // первый ряд (01, 02) прижат к левому краю, второй (03, 04) — к правому, как на макете
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: r(40) r(61);
+    }
+
+    // карточки лежат внутри слайдов, поэтому позиционируем сами слайды
+    &__list > .swiper-slide {
+      flex: 0 0 r(697);
+      width: r(697);
+    }
+
+    &__list > .swiper-slide:nth-child(3) {
+      margin-left: auto;
+    }
+
+    &__card {
+      height: r(259);
+      padding: r(30) r(50) r(30) 42%;
+      border-radius: r(62);
+    }
+
+    &__leaf {
+      left: r(70);
+      width: r(290);
+    }
+
+    &__num {
+      bottom: r(-110);
+      left: r(34);
+      font-size: r(250);
+    }
+
+    &__text {
+      max-width: r(330);
+      font-size: r(44);
+    }
+  }
+}

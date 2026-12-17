@@ -1,0 +1,279 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Поиск: серый текст и серая иконка, как на макете
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto 22px;
+
+  &__field {
+    position: relative;
+    flex: 1;
+  }
+
+  &__icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    font-size: 16px;
+    color: $color-gray;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__input {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px 0 40px;
+    border: 2px solid transparent;
+    border-radius: 19px;
+    font-size: 16px;
+    color: $color-gray;
+    background-color: $color-sage;
+    transition: border-color $transition-base;
+
+    &::placeholder {
+      color: $color-gray;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-green;
+    }
+  }
+
+  &__submit {
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    color: $color-white;
+    background-color: $color-green;
+    transition: background-color $transition-base;
+
+    &:hover {
+      background-color: $color-purple;
+    }
+  }
+
+  @media (min-width: $desktop-width) {
+    gap: r(24);
+    max-width: r(1100);
+    margin-bottom: r(50);
+
+    &__icon {
+      left: r(30);
+      font-size: r(32);
+    }
+
+    &__input {
+      height: r(76);
+      padding: 0 r(30) 0 r(86);
+      border-radius: r(38);
+      font-size: r(30);
+    }
+
+    // кнопка «Найти» на десктопе шире и вытянутее
+    &__submit {
+      min-width: r(260);
+      height: r(76);
+      padding: 0 r(70);
+      border-radius: r(24);
+      font-size: r(30);
+    }
+  }
+}
+
+.catalog {
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  &__filter-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 26px;
+  }
+
+  &__count {
+    font-size: 16px;
+    color: $color-gray;
+  }
+
+  &__empty {
+    padding: 36px 0;
+    font-family: $font-title;
+    font-size: 16px;
+    text-align: center;
+    color: $color-gray;
+  }
+
+  // стрелка «показать ещё» на мобилке — просто стрелка, без круга
+  &__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  &__more-btn {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: $color-green;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  @media (min-width: $desktop-width) {
+    &__toolbar {
+      gap: r(24);
+      margin-bottom: r(30);
+    }
+
+    &__filter-btn {
+      width: r(64);
+      height: r(64);
+      font-size: r(56);
+    }
+
+    &__count {
+      font-size: r(26);
+    }
+
+    &__empty {
+      font-size: r(34);
+    }
+
+    &__more {
+      display: none;
+    }
+  }
+}
+
+// ===== Окно с фильтрами =====
+.filters {
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    padding-right: 44px;
+    border-bottom: 1px solid $color-sage;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-size: 22px;
+    font-weight: 400;
+  }
+
+  &__reset {
+    font-size: 17px;
+    color: $color-gray;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__group {
+    padding: 10px 0;
+    border-bottom: 1px solid $color-sage;
+
+    &:last-of-type {
+      border-bottom: none;
+    }
+  }
+
+  &__group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-family: $font-title;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  &__group-icon {
+    font-size: 22px;
+  }
+
+  &__prices {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__price {
+    width: 100%;
+    height: 34px;
+    padding: 0 14px;
+    border: 2px solid transparent;
+    border-radius: 17px;
+    color: $color-gray;
+    background-color: $color-sage;
+    transition: border-color $transition-base;
+
+    &::placeholder {
+      color: $color-gray;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-green;
+    }
+  }
+}
+
+// Чекбокс с настоящей галочкой
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 17px;
+  cursor: pointer;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-purple;
+  }
+
+  &__input {
+    appearance: none;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1.5px solid $color-black;
+    border-radius: 4px;
+    background-color: $color-white;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 12px 12px;
+    cursor: pointer;
+    transition:
+      background-color $transition-base,
+      border-color $transition-base;
+
+    &:checked {
+      border-color: $color-green;
+      background-color: $color-green;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5l2.8 2.8L10 3.5'/%3E%3C/svg%3E");
+    }
+  }
+}

@@ -1,0 +1,170 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Верхний блок страницы: заголовок у левого края, картинка справа.
+// Картинка заходит под шапку (шапка лежит выше по z-index).
+.hero {
+  position: relative;
+  margin-top: calc(-1 * var(--header-height));
+  padding: calc(var(--header-height) + 14px) 0 28px;
+  overflow: hidden;
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__image {
+    position: absolute;
+    top: 0;
+    right: -10vw;
+    z-index: 1;
+    width: 62vw;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+  }
+
+  &__title {
+    max-width: 9.5em;
+    font-family: $font-title;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  &__text {
+    max-width: 17em;
+    margin-top: 14px;
+    font-family: $font-title;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  // ===== Главная =====
+  &--home {
+    min-height: 390px;
+  }
+
+  &--home &__image {
+    top: 0;
+    right: -14vw;
+    width: 84vw;
+  }
+
+  &--home &__title {
+    max-width: 11em;
+    font-size: 30px;
+  }
+
+  &--home &__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 72px;
+  }
+
+  &--home &__text {
+    max-width: 54%;
+    margin-top: 0;
+    font-size: 11px;
+    text-align: right;
+  }
+
+  // ===== Каталог и уход: листья сверху справа =====
+  &--leaves {
+    min-height: 330px;
+  }
+
+  &--leaves &__image {
+    top: 0;
+    right: -12vw;
+    width: 68vw;
+    opacity: 0.95;
+  }
+
+  // ===== Опрос: орхидея =====
+  &--orchid {
+    min-height: 400px;
+  }
+
+  &--orchid &__image {
+    top: 0;
+    right: -8vw;
+    width: 58vw;
+  }
+
+  @media (min-width: $desktop-width) {
+    padding: calc(var(--header-height) + r(30)) 0 r(60);
+
+    &__image {
+      top: r(-60);
+      right: r(-30);
+      width: r(1000);
+    }
+
+    &__title {
+      max-width: r(1250);
+      font-size: r(88);
+      line-height: 1.17;
+    }
+
+    &__text {
+      max-width: r(900);
+      margin-top: r(36);
+      font-size: r(36);
+      line-height: 1.22;
+    }
+
+    &--home {
+      min-height: r(1000);
+    }
+
+    &--home &__image {
+      top: r(-90);
+      right: r(-40);
+      width: r(1150);
+    }
+
+    &--home &__title {
+      max-width: r(1100);
+      font-size: r(88);
+    }
+
+    &--home &__bottom {
+      gap: r(60);
+      margin-top: r(150);
+      padding-left: r(80);
+    }
+
+    &--home &__text {
+      max-width: r(740);
+      margin-top: 0;
+      font-size: r(34);
+      line-height: 1.2;
+    }
+
+    &--leaves {
+      min-height: r(640);
+    }
+
+    &--leaves &__image {
+      top: 0;
+      right: 0;
+      width: auto;
+      height: r(680);
+    }
+
+    &--orchid {
+      min-height: r(900);
+    }
+
+    &--orchid &__image {
+      top: r(-30);
+      right: r(-20);
+      width: r(1000);
+    }
+  }
+}

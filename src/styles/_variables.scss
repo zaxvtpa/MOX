@@ -1,0 +1,28 @@
+// ===== Цвета =====
+$color-green: #306700; // основной тёмно-зелёный
+$color-sage: #afc49d; // шалфей (плашки, подвал)
+$color-sage-light: #e4ecdb;
+$color-black: #0a0a0a;
+$color-white: #fff;
+$color-muted: #6c7b62;
+$color-gray: #8d8d8d; // серый текст (поиск, подписи)
+$color-purple: #68299f; // цвет иконок и кнопок при наведении
+$color-easy: #8fcd59;
+$color-medium: #e48f45;
+$color-hard: #e0463c;
+$color-error: #c6382d;
+
+// ===== Шрифты (файлы лежат в public/fonts) =====
+$font-title: 'Macherie', 'Georgia', serif;
+$font-text: 'Cormorant Garamond', 'Georgia', serif;
+$font-script: 'Madelyn', cursive; // слоган «не так уж плох»
+
+// ===== Адаптивы =====
+// Делаем только два макета: мобильный (393) и десктопный (1920).
+// Всё, что уже 1100px, считается десктопом. Планшетной вёрстки нет.
+$desktop-width: 1100px;
+$tablet-width: $desktop-width;
+
+// ===== Прочее =====
+$transition-base: 0.25s ease;
+$shadow-card: 0 8px 22px rgba(0, 0, 0, 0.2);

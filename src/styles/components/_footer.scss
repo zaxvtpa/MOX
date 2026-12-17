@@ -1,0 +1,244 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.footer {
+  margin-top: 28px;
+  padding: 32px 0 20px;
+  background-color: $color-sage;
+
+  &__inner {
+    @include container;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+
+  &__brand {
+    grid-column: 1 / -1;
+  }
+
+  &__about {
+    max-width: 230px;
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  &__col-title {
+    margin-bottom: 8px;
+    font-family: $font-title;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+  }
+
+  // кликабельные пункты навигации и некликабельные: при наведении фиолетовые
+  &__link,
+  &__text {
+    display: inline-block;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  &__text {
+    cursor: default;
+  }
+
+  // «Связаться с нами» на мобилке стоит по центру под остальными колонками
+  &__contacts {
+    grid-column: 1 / -1;
+    text-align: center;
+
+    .footer__list {
+      align-items: center;
+    }
+  }
+
+  &__subscribe {
+    display: grid;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  &__subscribe-title {
+    margin-bottom: 2px;
+    font-family: $font-title;
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  &__subscribe-text {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__input {
+    flex: 1 1 160px;
+    height: 36px;
+    padding: 0 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: $color-white;
+    transition: border-color $transition-base;
+
+    &:focus {
+      outline: none;
+      border-color: $color-green;
+    }
+
+    &--error {
+      border-color: $color-error;
+    }
+  }
+
+  &__submit {
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: $color-white;
+    background-color: $color-green;
+    transition: background-color $transition-base;
+
+    &:hover {
+      background-color: $color-purple;
+    }
+  }
+
+  &__error {
+    flex-basis: 100%;
+    min-height: 16px;
+    font-size: 14px;
+    color: $color-error;
+  }
+
+  &__bottom {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(48, 103, 0, 0.25);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  &__legal {
+    display: inline-block;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-purple;
+    }
+  }
+
+  @media (min-width: $desktop-width) {
+    margin-top: r(40);
+    padding: r(44) 0 r(20);
+
+    &__top {
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
+      gap: r(40);
+    }
+
+    &__brand {
+      grid-column: auto;
+    }
+
+    &__about {
+      max-width: r(280);
+      margin-top: r(8);
+      font-size: r(21);
+      line-height: 1.18;
+    }
+
+    &__col-title {
+      margin-bottom: r(10);
+      font-size: r(30);
+    }
+
+    &__list {
+      gap: r(6);
+      font-size: r(21);
+    }
+
+    &__contacts {
+      grid-column: auto;
+      text-align: left;
+
+      .footer__list {
+        align-items: flex-start;
+      }
+    }
+
+    &__subscribe {
+      grid-template-columns: auto auto;
+      justify-content: center;
+      align-items: center;
+      gap: r(40);
+      margin-top: r(26);
+    }
+
+    &__subscribe-title {
+      font-size: r(32);
+    }
+
+    &__subscribe-text {
+      max-width: r(520);
+      font-size: r(20);
+    }
+
+    &__form {
+      flex-wrap: nowrap;
+      gap: r(18);
+      position: relative;
+    }
+
+    &__input {
+      flex: 0 0 r(380);
+      height: r(54);
+      padding: 0 r(24);
+      border-radius: r(10);
+      font-size: r(22);
+    }
+
+    &__submit {
+      height: r(54);
+      padding: 0 r(36);
+      border-radius: r(10);
+      font-size: r(22);
+    }
+
+    &__error {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-height: 0;
+      font-size: r(20);
+    }
+
+    &__bottom {
+      margin-top: r(24);
+      padding-top: r(18);
+      font-size: r(19);
+    }
+  }
+}

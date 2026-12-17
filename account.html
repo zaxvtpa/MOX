@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Моя коллекция растений и календарь ухода" />
+    <title>Личный кабинет — MOX</title>
+    <script>
+      // на случай сбоя скриптов страница не должна остаться скрытой
+      setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);
+    </script>
+    <noscript><style>html.is-loading body { opacity: 1; }</style></noscript>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+  <body class="page" data-page="account">
+    <div id="site-header"></div>
+    <main class="page__main">
+      <div id="account-root">
+        <section class="section" style="padding-bottom:0">
+          <div class="section__inner greeting">
+            <div>
+              <h1 class="greeting__title"><span id="greeting-name"></span><br />Рад видеть тебя снова</h1>
+              <p class="greeting__text">давай посмотрим как<br />поживают твои растения</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section__inner">
+            <div class="swiper mobile-slider stats" data-mobile-swiper>
+            <div class="swiper-wrapper stats__list" id="stats"></div>
+            <div class="swiper-pagination slider-dots"></div>
+          </div>
+          </div>
+        </section>
+
+        <section class="section collection" id="collection">
+          <div class="section__inner">
+            <h2 class="section__title">Мои растения</h2>
+            <div class="swiper mobile-slider " data-mobile-swiper>
+            <div class="swiper-wrapper collection__grid" id="collection-grid"></div>
+            <div class="swiper-pagination slider-dots"></div>
+          </div>
+            <div class="collection__add"><button type="button" class="button" data-modal-open="add-modal">Добавить новое растение</button></div>
+          </div>
+        </section>
+
+        <section class="section" id="calendar">
+          <div class="section__inner">
+            <h2 class="section__title">Календарь ухода</h2>
+            <div class="calendar" id="calendar-box"></div>
+          </div>
+        </section>
+
+        <section class="section" id="tasks-section" hidden>
+          <div class="section__inner">
+            <h2 class="section__title">Ближайшие задачи</h2>
+            <div class="swiper mobile-slider " data-mobile-swiper>
+            <div class="swiper-wrapper tasks" id="tasks"></div>
+            <div class="swiper-pagination slider-dots"></div>
+          </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section__inner">
+            <h2 class="section__title">Полезные советы</h2>
+            <p class="section__lead">Советы для твоих растений</p>
+            <div class="swiper mobile-slider " data-mobile-swiper>
+            <div class="swiper-wrapper advice" id="advice"></div>
+            <div class="swiper-pagination slider-dots"></div>
+          </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section__inner logout">
+            <button type="button" class="logout__btn" id="logout-btn">Выйти из аккаунта</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <div class="modal" id="add-modal" role="dialog" aria-modal="true" aria-label="Добавить растение">
+      <div class="modal__backdrop" data-modal-close></div>
+      <div class="modal__panel">
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрыть">✕</button>
+        <h2 class="modal__title">Добавить растение</h2>
+        <p class="modal__text">Выбери растение, которое есть у тебя дома</p>
+        <div class="picker" id="picker"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
